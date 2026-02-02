@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+    background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+    color:#000;
+    text-align:center;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+section{padding:60px 20px;position:relative;z-index:2}
+
+h1{font-size:2.3rem;margin-bottom:15px}
+p{font-size:1.1rem;line-height:1.7;max-width:750px;margin:auto}
+
+.heart{font-size:3rem;animation:beat 1s infinite;margin-bottom:20px}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+button{
+    padding:15px 30px;
+    font-size:1.1rem;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+}
+
+#yesBtn{background:#ff4d6d;color:#fff}
+#yesBtn:hover{background:#ff1f4b}
+
+#noBtn{
+    background:#6c757d;
+    color:#fff;
+    position:absolute;
+}
+
+.final{
+    background:rgba(255,255,255,0.15);
+    border-radius:20px;
+    margin:30px;
+    padding:40px 20px;
+}
+
+/* Floating hearts */
+.floating-heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+    opacity:.8;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0) scale(1);opacity:1}
+    100%{transform:translateY(-110vh) scale(1.5);opacity:0}
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+
+.popup-content{
+    background:#fff;
+    color:#333;
+    padding:30px;
+    border-radius:20px;
+    max-width:320px;
+    animation:pop .4s ease;
+}
+
+@keyframes pop{
+    from{transform:scale(.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.popup-content h2{color:#ff4d6d;margin-bottom:10px}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO (plays only after YES) -->
+<audio id="bgMusic" loop>
+  <source src="https://drive.google.com/uc?export=download&id=1grePe14Z9gLTHXnnDfT2TPD1SbBzXrlW" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<section>
+<div class="heart">❤️</div>
+<h1>Hey You…</h1>
+<p>
+Somehow, without trying,  
+        you became my favorite thought every day.<br></br>
+        Yes you !!! I dont know how but you are Alwaysin my mind and most importly you are staying in my heart ....
+            Without any rent! This is not right , <b>You need to give the price for what and where you are in my life
+                .</b>
+            Give me yours. You konw what i am asking for ______ .
+</p>
+</section>
+
+<!-- LOVE NOTE -->
+<section>
+<h1>Something I Want You to Know 💌</h1>
+<p>
+I don’t need perfect moments.  
+        I just need moments with you.  
+        That’s where everything feels right.<br>
+            Raj you ! Just come on dii.... I need yours, give that soon... "Dima"<br>
+            Always You where in my heart dii ... For all this time I am living with you in my Imagination ... <br> You
+            know what ,
+            We have our child dii.... Its a girl she had a name( un kitaa solla mudiyadu dii ).
+</p>
+</section>
+
+<!-- QUESTION -->
+<section>
+<h1>So I Have a Question… 💕<br>Do You Love Me?</h1>
+
+<div style="margin-top:30px;position:relative;height:120px;">
+    <button id="yesBtn" onclick="sayYes()">YES ❤️</button>
+    <button id="noBtn" style="left:140px;top:0;">NO 💔</button>
+</div>
+
+<p id="answer" style="margin-top:30px;font-size:1.3rem;"></p>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+<h1>For You, Always 🌹</h1>
+<p>
+You were never an option.<br>
+You are the only one I choose — every day.<br>
+No matter what happens,  
+        remember this —  
+        you were chosen,  
+        sincerely and wholeheartedly.<br>
+            You were not my option. You are the only one i want ( from now ).Nee soldradu puriyama illa di ana......
+            <b>I PROMISE YOU THIS WILL BE VERY Beautiful THING IN OUR LIFE DIIIIIII MA............</b><br>
+            OK VA SOLLU UN PAKATULADHA IRUKEN OK APPID NA ENA PATHU SOLLU DAI VENNA ENAKU NEE OK DAAA MENTEL NU SOLLU !!
+</p>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>💖 Surprise 💖</h2>
+<p> I choose you over and over ( just you ). <br>
+            Today and every day.<br>
+            Without any doubt! </p>
+<button onclick="closePopup()" style="margin-top:15px;">Ok vaa ❤️</button>
+</div>
+</div>
+
+<script>
+/* YES */
+function sayYes(){
+    document.getElementById("answer").innerHTML =
+    "YAY!!! 💖 You just made my heart the happiest! <br> DII!! 💖 I Love You dii ! Neeyum sollu just nee adha sollano enaku adha kekanooo avalooo asaiyaa dii.";
+    document.getElementById("popup").style.display="flex";
+
+    const music=document.getElementById("bgMusic");
+    music.play().catch(()=>{});
+}
+
+/* Close popup */
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* NO button movement */
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+    const x=Math.random()*200-100;
+    const y=Math.random()*80-40;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+    noBtn.style.transition="transform .4s ease";
+}
+noBtn.addEventListener("mouseenter",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* Floating hearts */
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="floating-heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=Math.random()*20+15+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
